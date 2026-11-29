@@ -1,6 +1,7 @@
 import './Footer.css';
 import { FaFacebookF, FaInstagram, FaLinkedinIn, FaXTwitter, FaYoutube } from 'react-icons/fa6';
 import logo from '../assets/logo/utthan-logo-horizontal-colour-reverse.png';
+import { programmeHref, programmes } from '../data/programmes';
 
 const socialLinks = [
   { label: 'Facebook', href: 'https://www.facebook.com/utthanfoundatn', Icon: FaFacebookF },
@@ -20,8 +21,8 @@ const Footer = () => {
           <div className="footer-section">
             <img src={logo} alt="Utthan Foundation" className="footer-logo" />
             <p>
-              Empowering communities through health education, legal advocacy, 
-              and sustainable development for a just and equitable society.
+              Building pathways to learning through individual guidance,
+              career exploration and practical skills.
             </p>
           </div>
 
@@ -30,7 +31,7 @@ const Footer = () => {
             <ul>
               <li><a href="#home">Home</a></li>
               <li><a href="#about">About Us</a></li>
-              <li><a href="#programs">Our Programs</a></li>
+              <li><a href="#programs">Our Programmes</a></li>
               <li><a href="#contact">Contact</a></li>
             </ul>
           </div>
@@ -38,11 +39,9 @@ const Footer = () => {
           <div className="footer-section">
             <h4>Our Work</h4>
             <ul>
-              <li><a href="#programs">Health Education</a></li>
-              <li><a href="#programs">Legal Aid</a></li>
-              <li><a href="#programs">Women Empowerment</a></li>
-              <li><a href="#programs">Child Welfare</a></li>
-              <li><a href="#programs">Rural Development</a></li>
+              {programmes.map((programme) => (
+                <li key={programme.slug}><a href={programmeHref(programme.slug)}>{programme.title}</a></li>
+              ))}
             </ul>
           </div>
 
@@ -51,8 +50,6 @@ const Footer = () => {
         <div className="footer-bottom">
           <p>
             &copy; {currentYear} Utthan Foundation. All rights reserved.
-            <br />
-            Regd. No. BAL/07890/2023-2024 (Societies Registration Act, 1860) &middot; PAN: AACAU8932E
           </p>
           <div className="footer-social">
             {socialLinks.map(({ label, href, Icon }) => (

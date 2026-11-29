@@ -1,5 +1,5 @@
 .navbar {
-  background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+  background: #0f2c6b;
   padding: 1rem 0;
   position: fixed;
   width: 100%;
@@ -69,24 +69,25 @@
 @media (max-width: 768px) {
   .menu-toggle {
     display: flex;
+    padding: 0.5rem;
   }
 
   .navbar-menu {
     position: fixed;
-    left: -100%;
-    top: 70px;
+    visibility: hidden;
+    left: 0;
+    top: 78px;
     flex-direction: column;
     background: #1e3a8a;
     width: 100%;
     text-align: center;
-    transition: 0.3s;
     box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
     padding: 2rem 0;
     gap: 1rem;
   }
 
   .navbar-menu.active {
-    left: 0;
+    visibility: visible;
   }
 
   .navbar-logo .logo-image {
