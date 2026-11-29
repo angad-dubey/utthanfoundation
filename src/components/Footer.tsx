@@ -1,4 +1,14 @@
 import './Footer.css';
+import { FaFacebookF, FaInstagram, FaLinkedinIn, FaXTwitter, FaYoutube } from 'react-icons/fa6';
+import logo from '../assets/logo/utthan-logo-horizontal-colour-reverse.png';
+
+const socialLinks = [
+  { label: 'Facebook', href: 'https://www.facebook.com/utthanfoundatn', Icon: FaFacebookF },
+  { label: 'Instagram', href: 'https://www.instagram.com/utthanfoundatn/', Icon: FaInstagram },
+  { label: 'X (Twitter)', href: 'https://x.com/UtthanFoundatn', Icon: FaXTwitter },
+  { label: 'YouTube', href: 'https://www.youtube.com/@Utthan-Foundation', Icon: FaYoutube },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/utthan-foundation/', Icon: FaLinkedinIn },
+];
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -8,7 +18,7 @@ const Footer = () => {
       <div className="footer-container">
         <div className="footer-content">
           <div className="footer-section">
-            <h3>Utthan Foundation</h3>
+            <img src={logo} alt="Utthan Foundation" className="footer-logo" />
             <p>
               Empowering communities through health education, legal advocacy, 
               and sustainable development for a just and equitable society.
@@ -45,10 +55,11 @@ const Footer = () => {
             Regd. No. BAL/07890/2023-2024 (Societies Registration Act, 1860) &middot; PAN: AACAU8932E
           </p>
           <div className="footer-social">
-            <a href="#" aria-label="Facebook">📘</a>
-            <a href="#" aria-label="Twitter">🐦</a>
-            <a href="#" aria-label="Instagram">📷</a>
-            <a href="#" aria-label="LinkedIn">💼</a>
+            {socialLinks.map(({ label, href, Icon }) => (
+              <a key={label} href={href} aria-label={label} title={label} target="_blank" rel="noopener noreferrer">
+                <Icon aria-hidden="true" />
+              </a>
+            ))}
           </div>
         </div>
       </div>

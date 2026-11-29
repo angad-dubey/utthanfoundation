@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import './Navbar.css';
-import logo from '../../images/logo - 1.jpeg';
+import logo from '../assets/logo/utthan-logo-horizontal-colour-reverse.png';
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -12,10 +12,9 @@ const Navbar = () => {
   return (
     <nav className="navbar">
       <div className="navbar-container">
-        <div className="navbar-logo">
-          <img src={logo} alt="Utthan Foundation Logo" className="logo-image" />
-          <h1>Utthan Foundation</h1>
-        </div>
+        <a href="#home" className="navbar-logo">
+          <img src={logo} alt="Utthan Foundation" className="logo-image" />
+        </a>
         
         <button className="menu-toggle" onClick={toggleMenu}>
           <span></span>

@@ -79,13 +79,23 @@
 }
 
 .footer-social a {
-  font-size: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 1.1rem;
   text-decoration: none;
-  transition: transform 0.3s;
+  transition: transform 0.3s, background 0.3s, color 0.3s;
 }
 
 .footer-social a:hover {
   transform: translateY(-3px);
+  background: #fbbf24;
+  color: #0f172a;
 }
 
 @media (max-width: 768px) {
@@ -101,4 +111,11 @@
     flex-direction: column;
     text-align: center;
   }
+}
+
+.footer-logo {
+  height: 64px;
+  width: auto;
+  display: block;
+  margin-bottom: 1rem;
 }

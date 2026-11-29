@@ -20,19 +20,12 @@
 .navbar-logo {
   display: flex;
   align-items: center;
-  gap: 1rem;
 }
 
 .navbar-logo .logo-image {
-  height: 50px;
+  height: 60px;
   width: auto;
-}
-
-.navbar-logo h1 {
-  color: white;
-  font-size: 1.5rem;
-  font-weight: 700;
-  margin: 0;
+  display: block;
 }
 
 .navbar-menu {
@@ -96,7 +89,7 @@
     left: 0;
   }
 
-  .navbar-logo h1 {
-    font-size: 1.2rem;
+  .navbar-logo .logo-image {
+    height: 46px;
   }
 }
