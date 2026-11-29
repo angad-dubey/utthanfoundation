@@ -1,0 +1,153 @@
+.programme-page {
+  padding: 8rem 2rem 4rem;
+  background: #fafbfd;
+}
+
+.programme-back {
+  display: inline-block;
+  margin-bottom: 2rem;
+}
+
+.programme-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+  padding-bottom: 3rem;
+}
+
+.programme-hero h1 {
+  color: #0f2c6b;
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  line-height: 1.15;
+  margin-bottom: 1.5rem;
+}
+
+.programme-introduction {
+  color: #475569;
+  line-height: 1.8;
+  font-size: 1.1rem;
+  margin-bottom: 1.5rem;
+}
+
+.programme-hero img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 18px;
+}
+
+.programme-sections {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.programme-section {
+  border: 1px solid #dce3eb;
+  border-top: 3px solid #2fa84f;
+  padding: 2rem;
+  border-radius: 12px;
+  background: white;
+}
+
+.programme-page h2 {
+  font-size: 1.4rem;
+  line-height: 1.3;
+  color: #0f2c6b;
+  margin-bottom: 1rem;
+}
+
+.programme-section p,
+.programme-section li,
+.programme-enquiry p {
+  color: #475569;
+  line-height: 1.75;
+}
+
+.programme-section ul,
+.programme-section ol {
+  padding-left: 1.25rem;
+  margin-top: 1rem;
+}
+
+.programme-section li + li {
+  margin-top: 0.75rem;
+}
+
+.programme-section li::marker {
+  color: #236b37;
+  font-weight: 700;
+}
+
+.programme-enquiry {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  background: #edf5ef;
+  border-radius: 16px;
+  margin-top: 3rem;
+  padding: 2.5rem;
+}
+
+.programme-enquiry-note {
+  font-size: 0.9rem;
+  margin-top: 1rem;
+  color: #475569;
+}
+
+.programme-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.programme-actions .programme-link {
+  margin-top: 0;
+  overflow-wrap: anywhere;
+}
+
+.programme-button {
+  display: inline-block;
+  background: #0f2c6b;
+  color: white;
+  border-radius: 8px;
+  padding: 0.85rem 1.25rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.programme-button:hover {
+  background: #236b37;
+}
+
+.programme-related {
+  margin-top: 3rem;
+}
+
+.programme-related > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+}
+
+@media (max-width: 768px) {
+  .programme-page {
+    padding: 7rem 1.5rem 3rem;
+  }
+
+  .programme-hero,
+  .programme-sections,
+  .programme-enquiry {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .programme-section,
+  .programme-enquiry {
+    padding: 1.5rem;
+  }
+}

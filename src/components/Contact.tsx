@@ -1,8 +1,9 @@
 import './Contact.css';
+import { contactEmail, generalContactHref } from '../data/contact';
 
 const Contact = () => {
   return (
-    <section id="contact" className="contact">
+    <section id="contact" className="contact" tabIndex={-1}>
       <div className="contact-container">
         <h2 className="section-title">Get In Touch</h2>
         <p className="section-subtitle">
@@ -14,13 +15,18 @@ const Contact = () => {
             <div className="info-card">
               <div className="info-icon">📬</div>
               <h3>Email Us</h3>
-              <p>hello.utthanfoundation@gmail.com</p>
+              <p>
+                <a href={generalContactHref} target="_blank" rel="noopener noreferrer">
+                  {contactEmail}<span className="sr-only"> (opens Gmail in a new tab)</span>
+                </a>
+              </p>
+              <p>Opens Gmail with an editable website enquiry. Sign-in may be required.</p>
             </div>
 
             <div className="info-card">
               <div className="info-icon">📞</div>
               <h3>Call / WhatsApp</h3>
-              <p>+91-9452-784478</p>
+              <p><a href="tel:+919452784478">+91-9452-784478</a></p>
             </div>
 
             <div className="info-card">

@@ -2,15 +2,16 @@ import './Hero.css';
 
 const Hero = () => {
   return (
-    <section id="home" className="hero">
+    <section id="home" className="hero" tabIndex={-1}>
       <div className="hero-content">
-        <h1 className="hero-title">Empowering Communities Through Education, Justice & Health</h1>
+        <h1 className="hero-title">Opening Pathways to Learning, Guidance & Opportunity</h1>
         <p className="hero-subtitle">
-          Utthan Foundation is dedicated to creating lasting change in underserved communities 
-          through transformative education, advocacy for social justice, and comprehensive health initiatives.
+          We are preparing focused programmes in mentorship, career guidance and practical
+          AI learning, alongside a tuition centre in development. Discover the plans and
+          how you can get involved.
         </p>
         <div className="hero-buttons">
-          <a href="#programs" className="btn btn-primary">Our Programs</a>
+          <a href="#programs" className="btn btn-primary">Explore Our Programmes</a>
           <a href="#contact" className="btn btn-secondary">Get in Touch</a>
         </div>
       </div>
@@ -20,12 +21,12 @@ const Hero = () => {
           <p>Empowering Through Education</p>
         </div>
         <div className="stat-card">
-          <h3>⚖️</h3>
-          <p>Advocating for Rights</p>
+          <h3>🤝</h3>
+          <p>Connecting Through Guidance</p>
         </div>
         <div className="stat-card">
-          <h3>🏥</h3>
-          <p>Building Healthier Communities</p>
+          <h3>🌱</h3>
+          <p>Building Practical Skills</p>
         </div>
       </div>
     </section>

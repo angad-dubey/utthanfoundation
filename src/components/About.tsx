@@ -2,70 +2,52 @@ import './About.css';
 
 const About = () => {
   return (
-    <section id="about" className="about">
+    <section id="about" className="about" tabIndex={-1}>
       <div className="about-container">
         <div className="about-content">
           <h2 className="section-title">About Utthan Foundation</h2>
           <p className="about-description">
             Utthan Foundation is a non-governmental organization committed to uplifting 
-            marginalized communities through sustainable development initiatives. Founded on 
-            the principles of equity, dignity, and empowerment, we work tirelessly to bridge 
-            the gap in access to quality education, social justice, and healthcare.
+            underserved communities. Founded on the principles of equity, dignity, and
+            empowerment, we aim to widen access to learning and professional guidance.
           </p>
           <p className="about-description">
-            Our holistic approach combines grassroots mobilization with evidence-based interventions 
-            to create lasting impact. We believe that every individual deserves the opportunity to 
-            live a healthy, educated, and dignified life.
+            Our focused programmes are being prepared around individual mentorship,
+            college career sessions and responsible AI learning, with a tuition centre
+            in development. We believe every learner deserves the opportunity to build
+            confidence and make informed choices.
           </p>
         </div>
 
         <div className="mission-vision">
           <div className="mv-card">
-            <div className="mv-icon">🎯</div>
-            <h3>Our Mission</h3>
-            <p>
-              To empower underserved communities through transformative education, 
-              legal advocacy, and comprehensive health programs that promote dignity, 
-              equality, and social justice.
-            </p>
+            <img className="mv-image" src="/images/about/vision.webp"
+              alt="Illustration of Indian learners looking ahead together on a welcoming campus."
+              width="1200" height="675" loading="lazy" />
+            <div className="mv-card-content">
+              <h3>Our Vision</h3>
+              <p>
+                A society where every individual has equitable access to learning
+                and opportunity, enabling them to reach their full potential and
+                contribute to community development.
+              </p>
+            </div>
           </div>
 
           <div className="mv-card">
-            <div className="mv-icon">👁️</div>
-            <h3>Our Vision</h3>
-            <p>
-              A society where every individual has equitable access to quality education, 
-              justice, and healthcare, enabling them to reach their full potential and 
-              contribute to community development.
-            </p>
+            <img className="mv-image" src="/images/about/mission.webp"
+              alt="Illustration of an educator guiding learners through a practical learning plan."
+              width="1200" height="675" loading="lazy" />
+            <div className="mv-card-content">
+              <h3>Our Mission</h3>
+              <p>
+                To support learners through education, practical skills and personalised
+                guidance, with dignity, equality and care.
+              </p>
+            </div>
           </div>
         </div>
 
-        <div className="values">
-          <h3 className="values-title">Our Core Values</h3>
-          <div className="values-grid">
-            <div className="value-item">
-              <span className="value-icon">💙</span>
-              <h4>Compassion</h4>
-              <p>Serving with empathy and understanding</p>
-            </div>
-            <div className="value-item">
-              <span className="value-icon">🤝</span>
-              <h4>Integrity</h4>
-              <p>Maintaining transparency and accountability</p>
-            </div>
-            <div className="value-item">
-              <span className="value-icon">⚖️</span>
-              <h4>Justice</h4>
-              <p>Advocating for rights and equality</p>
-            </div>
-            <div className="value-item">
-              <span className="value-icon">🌱</span>
-              <h4>Sustainability</h4>
-              <p>Building long-term community resilience</p>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
   );
