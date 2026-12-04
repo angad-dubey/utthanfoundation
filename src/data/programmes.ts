@@ -8,36 +8,53 @@ interface EnquiryAction {
 
 export interface Programme {
   slug: string;
+  previousSlug?: string;
   title: string;
   summary: string;
-  introduction: string;
+  directorySummary?: string;
+  audience: string;
+  status: 'Planned' | 'Planned pilot' | 'In development';
+  showStatusInHeader?: boolean;
+  introduction?: string;
   image: string;
   imageAlt: string;
-  highlights: string[];
+  featuredProgramme?: { slug: string; heading: string; text: string; linkLabel: string };
   sections: {
     title: string;
-    text: string;
+    text?: string;
+    enquiryLink?: string;
     items?: string[];
     ordered?: boolean;
+    agenda?: { minutes: number; label: string; activity?: string; emphasis?: string }[];
+    example?: string;
   }[];
   actions: EnquiryAction[];
-  enquiryNote: string;
+  enquiry:
+    | { kind: 'general'; notes: string[] }
+    | { kind: 'hosting'; title: string; details: { label: string; text: string }[] };
 }
 
-export const programmeHref = (slug: string) => `#/programmes/${slug}`;
+export const programmesPath = '/programmes/';
+const mentorshipSlug = 'one-on-one-mentorship';
+const workshopAudience = 'This workshop is for college students in any field, especially those in their first or second year.';
+export const programmeHref = (slug: string) => `${programmesPath}${slug}/`;
+export const directoryPath = (pathname: string) =>
+  pathname.replace(/\/index\.html$/, '/').replace(/\/?$/, '/');
 
 export const enquiryHref = (programme: string, action: EnquiryAction) =>
   gmailComposeHref(`${programme}: ${action.label}`, emailBody(action.message, action.messagePrompt));
 
 export const programmes: Programme[] = [
   {
-    slug: 'one-to-one-mentorship',
+    slug: mentorshipSlug,
+    previousSlug: 'one-to-one-mentorship',
     title: 'One-to-One Mentorship',
-    summary: 'Individual connections between students and volunteer professionals, with space to explore goals and build a practical learning plan.',
+    summary: 'Explore career goals and build a learning plan with a volunteer mentor.',
+    audience: 'Students with limited access to professional guidance.',
+    status: 'Planned',
     introduction: 'Access to someone who listens can make a difference. We are preparing a long-term mentorship initiative for students with limited access to professional guidance, separate from our group talks and workshops.',
     image: '/images/programmes/mentorship.webp',
     imageAlt: 'Illustration of an Indian college student and a professional discussing a notebook together.',
-    highlights: ['Personalised guidance', 'Career exploration', 'Regular check-ins'],
     sections: [
       {
         title: 'Guidance shaped around the student',
@@ -64,7 +81,7 @@ export const programmes: Programme[] = [
       {
         label: 'Express interest in mentorship',
         message: 'I am a student and would like to express interest in the One-to-One Mentorship initiative.',
-        messagePrompt: 'SHARE YOUR STUDIES AND THE GUIDANCE YOU NEED',
+        messagePrompt: 'SHARE YOUR STUDIES, THE GUIDANCE YOU NEED AND YOUR GENERAL AVAILABILITY',
       },
       {
         label: 'Volunteer as a mentor',
@@ -72,59 +89,83 @@ export const programmes: Programme[] = [
         messagePrompt: 'SHARE YOUR BACKGROUND AND HOW YOU CAN HELP',
       },
     ],
-    enquiryNote: 'Tell us whether you are a student or prospective mentor, your interests and your general availability. Please do not email sensitive personal records.',
+    enquiry: { kind: 'general', notes: ['Tell us whether you are a student or prospective mentor, your interests and your general availability. Please do not email sensitive personal records.'] },
   },
   {
-    slug: 'career-guidance',
-    title: 'Career Guidance & Skill Development',
-    summary: 'College seminars and online webinars connecting students with practical career options, foundational skills and working professionals.',
-    introduction: 'We are preparing group sessions for students who have less access to career guidance. Our initial focus is first-year BTech, BCA and BSc Computer Science students in government and under-resourced colleges in Noida and Uttar Pradesh.',
+    slug: 'career-guidance-workshop',
+    previousSlug: 'career-guidance',
+    title: 'Career Guidance Workshop',
+    summary: 'Explore what software developers and testers do, try a short classroom activity, and choose a first project.',
+    directorySummary: 'A free, 60-minute group workshop led by a working professional. Students compare two entry-level roles through one familiar example: a college event sign-up form.',
+    audience: workshopAudience,
+    status: 'Planned pilot',
+    showStatusInHeader: false,
     image: '/images/programmes/career-guidance.webp',
     imageAlt: 'Illustration of a professional answering questions from a group of Indian college students.',
-    highlights: ['College sessions & webinars', 'Skills and project ideas', 'Hindi & English pilot'],
+    featuredProgramme: {
+      slug: mentorshipSlug,
+      heading: 'Looking for one-to-one guidance?',
+      text: 'If you have limited access to career guidance and would like help choosing your next steps, you can express interest in Utthan’s One-to-One Mentorship programme.',
+      linkLabel: 'Explore One-to-One Mentorship',
+    },
     sections: [
       {
-        title: 'Practical questions, useful next steps',
-        text: 'Sessions would help students connect their studies with possible career paths and start building skills at their own pace.',
-        items: ['Explore career options and ask working professionals questions.', 'Understand foundational skills and choose achievable projects.', 'Find accessible learning resources and a practical next-step plan.'],
+        title: 'What the workshop is',
+        text: 'An industry professional leads a group session on entry-level roles that relate to what students are studying. Using a practical example, the speaker shows what people in each role do day to day, then answers students’ questions about the work and how to get started. Students choose one role to explore and a small project to try over the next two weeks.',
+        enquiryLink: 'Hosting this at your college? See hosting details',
       },
       {
-        title: 'A proposed first pilot',
-        text: 'This is a proposed format, not a booked event. A free 60-minute session for approximately 30-40 students would be delivered in Hindi and English, coordinated with a faculty member.',
-        items: ['Career options, foundational skills and project examples.', 'Student questions and practical resources to take away.', 'A faculty-coordinated follow-up after two weeks.'],
+        title: "Who it's for",
+        text: `${workshopAudience} You might be deciding which roles to explore, or you might already have one in mind and want to understand the day-to-day work and the skills it takes.`,
       },
       {
-        title: 'Working with a college',
-        text: 'Utthan Foundation would coordinate speakers and content. The college would coordinate students, a faculty contact, a room and available presentation facilities. Online delivery is also an option.',
-        items: ['Faculty can share the course, year, group size and preferred format.', 'Dates and speaker availability would be discussed before confirmation.'],
+        title: 'What happens in the hour',
+        agenda: [
+          { minutes: 5, label: 'Meet the speaker', activity: 'Hear what the speaker does. A quick show of hands tells them which roles you already know.', emphasis: 'Post questions anonymously and vote for others throughout the session.' },
+          { minutes: 20, label: 'Walk through an example', activity: 'See how two roles tackle one task: a developer builds an event sign-up form, and a tester checks it.' },
+          { minutes: 15, label: 'Work in pairs', activity: 'Pick one role and sketch how you’d handle part of the task with a partner.' },
+          { minutes: 5, label: 'Choose a next step', activity: 'Choose one role, one skill and a small project to try over the next two weeks.' },
+          { minutes: 15, label: 'Ask the speaker', activity: 'The speaker starts with the most-voted questions and makes time for follow-ups.' },
+        ],
       },
       {
-        title: 'Group guidance, not individual mentoring',
-        text: 'Attending a seminar or webinar does not create an ongoing one-to-one mentoring relationship. Students interested in individual support can separately enquire about our mentorship initiative.',
+        title: 'What students take away',
+        text: 'You’ll leave with a plan of your own: one role you want to explore, one skill to practise and a small project to try over the next two weeks.',
+        example: '“I want to explore event coordination. To practise scheduling, I’ll draft a timetable for our next college event, with a time and a person responsible for each activity.”',
       },
     ],
     actions: [
       {
-        label: 'Request a college session',
-        message: 'I would like to explore a Career Guidance & Skill Development session for our college.',
-        messagePrompt: 'SHARE YOUR COLLEGE, STUDENT GROUP AND SESSION GOALS',
+        label: 'Request a workshop for your college',
+        message: 'I would like to discuss hosting the Career Guidance Workshop at our college.',
+        messagePrompt: 'SHARE YOUR COLLEGE NAME AND LOCATION, COURSE AND YEAR, AND APPROXIMATE GROUP SIZE',
       },
       {
         label: 'Volunteer as a speaker',
-        message: 'I would like to volunteer as a speaker for Career Guidance & Skill Development sessions.',
-        messagePrompt: 'SHARE YOUR BACKGROUND AND TOPICS YOU COULD COVER',
+        message: 'I would like to volunteer as a speaker for the Career Guidance Workshop.',
+        messagePrompt: 'SHARE YOUR PROFESSIONAL EXPERIENCE, LANGUAGES AND AVAILABILITY',
       },
     ],
-    enquiryNote: 'College coordinators can share their college, course, student group and preferred format. Prospective speakers can share their field and topics they could cover.',
+    enquiry: {
+      kind: 'hosting',
+      title: 'How your college can host a workshop',
+      details: [
+        { label: 'What Utthan arranges', text: 'We coordinate the speaker and provide the workshop materials.' },
+        { label: 'What your college arranges', text: 'Choose a student or faculty member to coordinate the workshop, get permission from the college administration and arrange a room for the group. A projector is helpful but optional. The speaker can join in person or online.' },
+        { label: 'What to include in your request', text: 'Tell us your college name and location, the students’ course and year, and roughly how many will attend.' },
+      ],
+    },
   },
   {
-    slug: 'ai-upskilling',
+    slug: 'ai-upskilling-and-practical-applications',
+    previousSlug: 'ai-upskilling',
     title: 'AI Upskilling & Practical Applications',
-    summary: 'Hands-on learning about AI in different subjects and career fields, with a focus on useful applications and responsible use.',
+    summary: 'Try AI tools on subject-specific tasks and learn how to check the results.',
+    audience: 'Learner groups across disciplines, from computing and commerce to science and education.',
+    status: 'Planned',
     introduction: 'AI learning is not only for computer science. We are preparing workshops, seminars and webinars that help learners explore AI tools in their own academic and professional contexts, through demonstrations and guided exercises.',
     image: '/images/programmes/ai-upskilling.webp',
     imageAlt: 'Illustration of Indian learners and an educator using laptops with computing, spreadsheet and science diagrams.',
-    highlights: ['Learning across subjects', 'Guided exercises', 'Verification & privacy'],
     sections: [
       {
         title: 'Applications across subjects',
@@ -150,7 +191,7 @@ export const programmes: Programme[] = [
       {
         label: 'Request an AI learning session',
         message: 'I would like to explore an AI Upskilling & Practical Applications session for our learner group.',
-        messagePrompt: 'SHARE YOUR LEARNER GROUP AND LEARNING GOALS',
+        messagePrompt: 'SHARE THE SUBJECT AREA, LEARNER GROUP, PREFERRED FORMAT AND AVAILABLE DEVICES OR INTERNET ACCESS',
       },
       {
         label: 'Volunteer as a facilitator',
@@ -158,16 +199,18 @@ export const programmes: Programme[] = [
         messagePrompt: 'SHARE YOUR EXPERIENCE AND AI TOPICS YOU CAN TEACH',
       },
     ],
-    enquiryNote: 'Share the subject area, learner group, preferred format and available devices or internet access. Facilitators can tell us about their practical teaching experience.',
+    enquiry: { kind: 'general', notes: ['Share the subject area, learner group, preferred format and available devices or internet access. Facilitators can tell us about their practical teaching experience.'] },
   },
   {
-    slug: 'tuition-centre',
+    slug: 'tuition-center',
+    previousSlug: 'tuition-centre',
     title: 'Tuition Centre',
-    summary: 'A learning support centre being developed to help students strengthen understanding and build confidence in their studies.',
+    summary: 'Revisit academic concepts and build study habits through guided practice.',
+    audience: 'Students and families seeking academic support. Class levels are not yet confirmed.',
+    status: 'In development',
     introduction: 'We are developing a centre for academic learning support. The intended focus is a welcoming environment where students can ask questions, revisit concepts and practise what they learn.',
     image: '/images/programmes/tuition-centre.webp',
     imageAlt: 'Conceptual illustration of an Indian educator helping a small group of school learners with books.',
-    highlights: ['Academic learning support', 'Concepts & practice', 'Enquiries welcome'],
     sections: [
       {
         title: 'The intended learning support',
@@ -175,7 +218,7 @@ export const programmes: Programme[] = [
       },
       {
         title: 'Details still to be confirmed',
-        text: 'The location, opening date, class levels, eligibility, fees, timetable and capacity have not been confirmed. The centre is not being presented as open for admissions.',
+        text: 'The centre is not yet open for admissions. The location, opening date, class levels, eligibility, fees, timetable and capacity have not been confirmed.',
       },
       {
         title: 'Make an enquiry',
@@ -186,9 +229,9 @@ export const programmes: Programme[] = [
       {
         label: 'Enquire about the centre',
         message: 'I would like to enquire about the Tuition Centre currently in development.',
-        messagePrompt: 'DESCRIBE THE LEARNING SUPPORT YOU NEED OR YOUR QUESTIONS',
+        messagePrompt: 'DESCRIBE THE LEARNING SUPPORT YOU ARE LOOKING FOR OR ASK A QUESTION ABOUT THE CENTRE',
       },
     ],
-    enquiryNote: 'Let us know what learning support you are looking for. Please avoid sending sensitive student information or documents.',
+    enquiry: { kind: 'general', notes: ['Let us know what learning support you are looking for. Please avoid sending sensitive student information or documents.'] },
   },
 ];
