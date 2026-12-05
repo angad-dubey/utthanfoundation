@@ -1,5 +1,5 @@
 import './Contact.css';
-import { generalEnquiry, publicPhone } from '../data/contact';
+import { contactEmail, generalEnquiry, publicPhone } from '../data/contact';
 import EnquiryLinks from './EnquiryLinks';
 
 const Contact = () => {
@@ -12,6 +12,8 @@ const Contact = () => {
           <EnquiryLinks action={generalEnquiry} subject="Website enquiry | Utthan Foundation" />
         </div>
         <dl className="contact-details">
+          <dt>Email</dt>
+          <dd>{contactEmail}</dd>
           <dt>Call</dt>
           <dd><a href={`tel:${publicPhone}`}>{publicPhone}</a></dd>
           <dt>Hours</dt>

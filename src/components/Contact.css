@@ -35,6 +35,10 @@
   font-weight: 600;
 }
 
+.contact-details dd {
+  overflow-wrap: anywhere;
+}
+
 .contact-details a {
   display: inline-block;
   min-height: 24px;
