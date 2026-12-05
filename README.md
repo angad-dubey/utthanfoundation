@@ -66,7 +66,11 @@ Section headings sit beside the text on desktop and above it on mobile.
 The breadcrumb links back to the directory. These views and the footer share `src/data/programmes.ts`.
 Each programme offers Email and WhatsApp next to its enquiry instructions and again
 for its separate volunteer action below the card. The homepage contact area offers
-the same two options for general enquiries, as well as a phone number for calls.
+the same two options for general enquiries. All email links prefill
+`contact@utthanfoundation.org` as To and `hello.utthanfoundation@gmail.com` as Cc.
+Both addresses are shown in that order and open the visitor's email app.
+The shared Call / WhatsApp number is click-to-call.
+The full-width “Follow us” row pairs platform icons with text links to the same profiles as the footer.
 
 - `/programmes/one-on-one-mentorship/`
 - `/programmes/career-guidance-workshop/`
@@ -150,7 +154,7 @@ This project is licensed under the MIT License.
 ## Contact
 
 For questions or support, please contact:
-- [Email, WhatsApp or call Utthan Foundation](https://utthanfoundation.org/#contact): hello.utthanfoundation@gmail.com · +91 76180 58814
+- [Email, WhatsApp or call Utthan Foundation](https://utthanfoundation.org/#contact): contact@utthanfoundation.org · +91 76180 58814
 - Website: https://utthanfoundation.org/
 
 ---

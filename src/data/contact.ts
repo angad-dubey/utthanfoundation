@@ -1,5 +1,7 @@
 export const publicPhone = '+917618058814';
-export const contactEmail = 'hello.utthanfoundation@gmail.com';
+export const contactEmail = 'contact@utthanfoundation.org';
+export const contactCcEmail = 'hello.utthanfoundation@gmail.com';
+export const contactMailto = `mailto:${contactEmail}?cc=${encodeURIComponent(contactCcEmail)}`;
 
 export interface EnquiryAction {
   label: string;
@@ -20,8 +22,8 @@ export function emailDraftLinks(subject: string, { message, messagePrompt }: Enq
     `MESSAGE: [${messagePrompt}]`, '', 'Thank you.',
   ].join('\r\n');
   return {
-    app: `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
-    gmail: `https://mail.google.com/mail/u/0/?${new URLSearchParams({ tf: 'cm', to: contactEmail, su: subject, body })}`,
+    app: `${contactMailto}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+    gmail: `https://mail.google.com/mail/u/0/?${new URLSearchParams({ tf: 'cm', to: contactEmail, cc: contactCcEmail, su: subject, body })}`,
   };
 }
 
