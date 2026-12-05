@@ -30,6 +30,17 @@ main[id],
   outline-offset: 4px;
 }
 
+/* Mark the destination heading rather than outlining a full-width section. */
+main > section[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
+main > section[tabindex="-1"]:focus-visible :is(h1, h2) {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
